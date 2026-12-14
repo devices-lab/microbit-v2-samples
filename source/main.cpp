@@ -1,13 +1,16 @@
 #include "MicroBit.h"
+#include "Tests.h"
+
 #include "jacdac.h"
 #include "jacdac/dist/c/button.h"
+
 
 MicroBit uBit;
 static jd_role_t *button;
 static int presses;
 
 static void on_connected(MicroBitEvent) {
-    uBit.display.scroll(presses);
+    uBit.display.print(presses);
 }
 
 static void on_disconnected(MicroBitEvent) {
@@ -15,7 +18,7 @@ static void on_disconnected(MicroBitEvent) {
 }
 
 static void on_press(MicroBitEvent) {
-    uBit.display.scroll(++presses);
+    uBit.display.print(++presses);
 }
 
 extern "C" void app_init_services(void) {
@@ -29,6 +32,7 @@ int main() {
     jd_listen(button, JD_ROLE_EV_CONNECTED, on_connected);
     jd_listen(button, JD_ROLE_EV_DISCONNECTED, on_disconnected);
     jd_listen(button, JD_BUTTON_EV_DOWN, on_press);
-    uBit.display.print('X');
+    // uBit.display.print('X');
+    // jacdac_temperature_test();
     release_fiber();
 }
